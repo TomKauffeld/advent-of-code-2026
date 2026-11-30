@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/AdventOfCode.Data/" />
+  <Folder Name="/AdventOfCode.Data/day00/">
+    <File Path="AdventOfCode.Data\day00\input.txt" />
+    <File Path="AdventOfCode.Data\day00\test.txt" />
+    <File Path="AdventOfCode.Data\day00\test1.txt" />
+  </Folder>
+  <Folder Name="/AdventOfCode.Data/day01/" />
+  <Folder Name="/AdventOfCode.Data/day02/" />
+  <Folder Name="/AdventOfCode.Data/day03/" />
+  <Folder Name="/AdventOfCode.Data/day04/" />
+  <Folder Name="/AdventOfCode.Data/day05/" />
+  <Folder Name="/AdventOfCode.Data/day06/" />
+  <Folder Name="/AdventOfCode.Data/day07/" />
+  <Folder Name="/AdventOfCode.Data/day08/" />
+  <Folder Name="/AdventOfCode.Data/day09/" />
+  <Folder Name="/AdventOfCode.Data/day10/" />
+  <Folder Name="/AdventOfCode.Data/day11/" />
+  <Folder Name="/AdventOfCode.Data/day12/" />
+  <Folder Name="/SolutionFolder/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="AdventOfCode.Core/AdventOfCode.Core.csproj" />
+  <Project Path="AdventOfCode.Day00/AdventOfCode.Day00.csproj" />
+</Solution>
