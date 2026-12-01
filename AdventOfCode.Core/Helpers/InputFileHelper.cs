@@ -80,6 +80,26 @@ namespace AdventOfCode.Core.Helpers
             string path = GetInputFilePath(test);
             return File.Open(path, FileMode.Open, FileAccess.Read, FileShare.Read);
         }
+        
+        public static async Task<List<int>> GetNumbers(int test = -1)
+        {
+            List<int> result = [];
+
+            await using FileStream fileStream = GetInputFile(test);
+            using StreamReader reader = new(fileStream);
+
+            while (await reader.ReadLineAsync() is { } line)
+            {
+                line = line.Trim();
+                if (line.Length < 1)
+                    continue;
+                if (int.TryParse(line, out int i))
+                    result.Add(i);
+            }
+
+            return result;
+        }
+        
 
         public static async Task<List<List<int>>> GetSeparatedNumbers(int test = -1, char separator = ' ')
         {
