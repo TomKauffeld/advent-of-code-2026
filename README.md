@@ -32,8 +32,8 @@ My Solutions to the advent of code 2026.
 - [Day 3](AdventOfCode.Day03/README.md): solved
 - [Day 4](AdventOfCode.Day04/README.md): solved
 - [Day 5](AdventOfCode.Day05/README.md): solved
-- [Day 5](AdventOfCode.Day06/README.md): TBA
-- [Day 6](AdventOfCode.Day07/README.md): TBA
+- [Day 6](AdventOfCode.Day06/README.md): part 1 solved
+- [Day 7](AdventOfCode.Day07/README.md): TBA
 - [Day 8](AdventOfCode.Day08/README.md): TBA
 - [Day 9](AdventOfCode.Day09/README.md): TBA
 - [Day 10](AdventOfCode.Day10/README.md): TBA
