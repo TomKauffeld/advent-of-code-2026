@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using System.Linq;
+
 namespace AdventOfCode.Core.Extensions
 {
     public static class GraphExtensions

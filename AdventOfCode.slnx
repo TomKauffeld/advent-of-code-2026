@@ -46,6 +46,7 @@
   <Folder Name="/AdventOfCode.Data/day12/" />
   <Folder Name="/SolutionFolder/">
     <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
     <File Path="README.md" />
   </Folder>
   <Project Path="AdventOfCode.Core/AdventOfCode.Core.csproj" />

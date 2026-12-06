@@ -1,0 +1,11 @@
+<Project>
+    <PropertyGroup>
+        <Framework>net11.0</Framework>
+        <TargetFramework>$(Framework)</TargetFramework>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <Authors>Tom KAUFFELD</Authors>
+        <RepositoryType>git</RepositoryType>
+        <RepositoryUrl>https://github.com/TomKauffeld/advent-of-code-2026</RepositoryUrl>
+    </PropertyGroup>
+</Project>

@@ -1,4 +1,6 @@
-﻿namespace AdventOfCode.Core
+﻿using System;
+
+namespace AdventOfCode.Core
 {
     public class Field<TCustomData> where TCustomData : struct
     {

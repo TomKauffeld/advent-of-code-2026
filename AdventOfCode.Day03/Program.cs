@@ -1,4 +1,6 @@
-﻿using AdventOfCode.Core;
+﻿using System;
+using System.Threading.Tasks;
+using AdventOfCode.Core;
 using AdventOfCode.Core.Helpers;
 
 namespace AdventOfCode.Day03
