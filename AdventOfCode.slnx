@@ -52,6 +52,7 @@
     <File Path="Directory.Build.props" />
     <File Path="README.md" />
   </Folder>
+  <Project Path="AdventOfCode.Core.Tests/AdventOfCode.Core.Tests.csproj" />
   <Project Path="AdventOfCode.Core/AdventOfCode.Core.csproj" />
   <Project Path="AdventOfCode.Day00/AdventOfCode.Day00.csproj" />
   <Project Path="AdventOfCode.Day01/AdventOfCode.Day01.csproj" />

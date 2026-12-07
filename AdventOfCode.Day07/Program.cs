@@ -173,92 +173,127 @@ namespace AdventOfCode.Day07
         
         public static async Task Part2(int test = -1)
         {
+            const string target = "X";
             List<PositionRestraint> input = await GetInput2(test);
-
-            Dictionary<string, ExactPositionRestraint> positions = [];
-            for (int i = input.Count - 1; i >= 0; --i)
+            
+            // Remove not used restraints
+            List<string> requiredVariables = [target];
+            List<PositionRestraint> todo = [];
+            bool added = true;
+            while (added && input.Count > 0)
             {
-                if (input[i] is ExactPositionRestraint exactPositionRestraint)
-                {
-                    positions[exactPositionRestraint.Name] = exactPositionRestraint;
-                    input.RemoveAt(i);
-                }
-            }
-            bool changed = true;
-            while (changed && input.Count > 0)
-            {
-                changed = false;
+                added = false;
                 for (int i = input.Count - 1; i >= 0; --i)
                 {
-                    if (input[i] is OffsetPositionRestraint offsetPositionRestraint)
+                    switch (input[i])
                     {
-                        if (positions.TryGetValue(offsetPositionRestraint.Name, out ExactPositionRestraint? pos1))
-                        {
-                            positions[offsetPositionRestraint.Reference] = new ExactPositionRestraint(
-                                name: offsetPositionRestraint.Reference,
-                                x: pos1.X - offsetPositionRestraint.OffsetX,
-                                y: pos1.Y - offsetPositionRestraint.OffsetY
-                            );
+                        case ExactPositionRestraint exactPositionRestraint when requiredVariables.Contains(exactPositionRestraint.Name):
+                            todo.Add(input[i]);
                             input.RemoveAt(i);
-                            changed = true;
-                        }
-                        else if (positions.TryGetValue(offsetPositionRestraint.Reference, out ExactPositionRestraint? pos2))
-                        {
-                            positions[offsetPositionRestraint.Name] = new ExactPositionRestraint(
-                                name: offsetPositionRestraint.Name,
-                                x: pos2.X + offsetPositionRestraint.OffsetX,
-                                y: pos2.Y + offsetPositionRestraint.OffsetY
-                            );
+                            break;
+                        case OffsetPositionRestraint offsetPositionRestraint when requiredVariables.Contains(offsetPositionRestraint.Name):
+                            todo.Add(input[i]);
                             input.RemoveAt(i);
-                            changed = true;
-                        }
-                    } 
-                    else if (input[i] is BetweenPositionRestraint betweenPositionRestraint)
-                    {
-                        if (positions.TryGetValue(betweenPositionRestraint.Other1, out ExactPositionRestraint? pos11)
-                            && positions.TryGetValue(betweenPositionRestraint.Other2, out ExactPositionRestraint? pos12))
-                        {
-                            positions[betweenPositionRestraint.Name] = new ExactPositionRestraint(
-                                name: betweenPositionRestraint.Name,
-                                x: (pos11.X + pos12.X) / 2,
-                                y: (pos11.Y + pos12.Y) / 2
-                            );
+                            if (!requiredVariables.Contains(offsetPositionRestraint.Reference))
+                            {
+                                requiredVariables.Add(offsetPositionRestraint.Reference);
+                                added = true;
+                            }
+                            break;
+                        case OffsetPositionRestraint offsetPositionRestraint when requiredVariables.Contains(offsetPositionRestraint.Reference):
+                            todo.Add(input[i]);
                             input.RemoveAt(i);
-                            changed = true;
-                        }
-                        else if (positions.TryGetValue(betweenPositionRestraint.Name, out ExactPositionRestraint? pos21)
-                            && positions.TryGetValue(betweenPositionRestraint.Other2, out ExactPositionRestraint? pos22))
-                        {
-                            int offsetX = pos22.X - pos21.X;
-                            int offsetY = pos22.Y - pos21.Y;
-                            positions[betweenPositionRestraint.Other1] = new ExactPositionRestraint(
-                                name: betweenPositionRestraint.Other1,
-                                x: pos22.X + offsetX * 2,
-                                y: pos22.X + offsetY * 2
-                            );
+                            if (!requiredVariables.Contains(offsetPositionRestraint.Name))
+                            {
+                                requiredVariables.Add(offsetPositionRestraint.Name);
+                                added = true;
+                            }
+                            break;
+                        case BetweenPositionRestraint betweenPositionRestraint when 
+                            requiredVariables.Contains(betweenPositionRestraint.Name)
+                            || requiredVariables.Contains(betweenPositionRestraint.Other1)
+                            || requiredVariables.Contains(betweenPositionRestraint.Other2):
+                            todo.Add(input[i]);
                             input.RemoveAt(i);
-                            changed = true;
-                        }
-                        else if (positions.TryGetValue(betweenPositionRestraint.Name, out ExactPositionRestraint? pos31)
-                                 && positions.TryGetValue(betweenPositionRestraint.Other1, out ExactPositionRestraint? pos32))
-                        {
-                            int offsetX = pos32.X - pos31.X;
-                            int offsetY = pos32.Y - pos31.Y;
-                            positions[betweenPositionRestraint.Other2] = new ExactPositionRestraint(
-                                name: betweenPositionRestraint.Other2,
-                                x: pos32.X + offsetX * 2,
-                                y: pos32.X + offsetY * 2
-                            );
-                            input.RemoveAt(i);
-                            changed = true;
-                        }
+                            if (!requiredVariables.Contains(betweenPositionRestraint.Name))
+                            {
+                                requiredVariables.Add(betweenPositionRestraint.Name);
+                                added = true;
+                            }
+                            if (!requiredVariables.Contains(betweenPositionRestraint.Other1))
+                            {
+                                requiredVariables.Add(betweenPositionRestraint.Other1);
+                                added = true;
+                            }
+                            if (!requiredVariables.Contains(betweenPositionRestraint.Other2))
+                            {
+                                requiredVariables.Add(betweenPositionRestraint.Other2);
+                                added = true;
+                            }
+                            break;
                     }
                 }
             }
+            
+            // Create the equation solvers
+            EquationSolver solverX = new();
+            EquationSolver solverY = new();
+            foreach (PositionRestraint restraint in todo)
+            {
+                switch (restraint)
+                {
+                    case ExactPositionRestraint exactPositionRestraint:
+                        // Name = position
+                        solverX.AddEquation(new Dictionary<string, double>()
+                        {
+                            {exactPositionRestraint.Name, 1}
+                        }, exactPositionRestraint.X);
+                        solverY.AddEquation(new Dictionary<string, double>()
+                        {
+                            {exactPositionRestraint.Name, 1}
+                        }, exactPositionRestraint.Y);
+                        break;
+                    case OffsetPositionRestraint offsetPositionRestraint:
+                        // Name = Reference + offset
+                        // Name - Reference = offset
+                        solverX.AddEquation(new Dictionary<string, double>()
+                        {
+                            {offsetPositionRestraint.Name, 1},
+                            {offsetPositionRestraint.Reference, -1}
+                        }, offsetPositionRestraint.OffsetX);
+                        solverY.AddEquation(new Dictionary<string, double>()
+                        {
+                            {offsetPositionRestraint.Name, 1},
+                            {offsetPositionRestraint.Reference, -1}
+                        }, offsetPositionRestraint.OffsetY);
+                        break;
+                    case BetweenPositionRestraint betweenPositionRestraint:
+                        // Name = (Other1 + Other2) / 2
+                        // Name = Other1 * 0.5 + Other2 * 0.5
+                        // 0 = Other1 * 0.5 + Other2 * 0.5 - Name
+                        solverX.AddEquation(new Dictionary<string, double>()
+                        {
+                            {betweenPositionRestraint.Name, -1},
+                            {betweenPositionRestraint.Other1, 0.5},
+                            {betweenPositionRestraint.Other2, 0.5}
+                        }, 0);
+                        solverY.AddEquation(new Dictionary<string, double>()
+                        {
+                            {betweenPositionRestraint.Name, -1},
+                            {betweenPositionRestraint.Other1, 0.5},
+                            {betweenPositionRestraint.Other2, 0.5}
+                        }, 0);
+                    break;
+                }
+            }
 
-            ExactPositionRestraint? position = positions.GetValueOrDefault("X");
+            Dictionary<string, double> resultX = solverX.Solve();
+            Dictionary<string, double> resultY = solverY.Solve();
 
-            Console.WriteLine($"Part 2: {position}");
+            double x = resultX["X"];
+            double y = resultY["X"];
+
+            Console.WriteLine($"Part 2: {x},{y}");
         }
         
         public static async Task Main(string[] args)
