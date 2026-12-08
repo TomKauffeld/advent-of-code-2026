@@ -42,7 +42,10 @@
     <File Path="AdventOfCode.Data\day07\input.txt" />
     <File Path="AdventOfCode.Data\day07\test.txt" />
   </Folder>
-  <Folder Name="/AdventOfCode.Data/day08/" />
+  <Folder Name="/AdventOfCode.Data/day08/">
+    <File Path="AdventOfCode.Data\day08\input.txt" />
+    <File Path="AdventOfCode.Data\day08\test.txt" />
+  </Folder>
   <Folder Name="/AdventOfCode.Data/day09/" />
   <Folder Name="/AdventOfCode.Data/day10/" />
   <Folder Name="/AdventOfCode.Data/day11/" />
@@ -62,4 +65,5 @@
   <Project Path="AdventOfCode.Day05/AdventOfCode.Day05.csproj" />
   <Project Path="AdventOfCode.Day06/AdventOfCode.Day06.csproj" />
   <Project Path="AdventOfCode.Day07/AdventOfCode.Day07.csproj" />
+  <Project Path="AdventOfCode.Day08/AdventOfCode.Day08.csproj" />
 </Solution>
