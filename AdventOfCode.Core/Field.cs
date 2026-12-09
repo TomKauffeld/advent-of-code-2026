@@ -1,13 +1,14 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace AdventOfCode.Core
 {
-    public class Field<TCustomData> where TCustomData : struct
+    public class Field
     {
         private readonly char[] _field;
         public int Width { get; }
         public int Height { get; }
-        private readonly TCustomData?[] _data;
 
         public Field(char[] field, int width, int height)
         {
@@ -16,7 +17,13 @@ namespace AdventOfCode.Core
             _field = field;
             Width = width;
             Height = height;
-            _data = new TCustomData?[width * height];
+        }
+
+        protected char Get(int index)
+        {
+            ArgumentOutOfRangeException.ThrowIfNegative(index);
+            ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, _field.Length);
+            return _field[index];
         }
 
         public char Get(int x, int y)
@@ -38,6 +45,37 @@ namespace AdventOfCode.Core
             return c;
         }
 
+        public Field Clone()
+        {
+            char[] field = new char[Width * Height];
+            for (int i = 0; i < Width * Height; ++i)
+                field[i] = _field[i];
+            
+            return new Field(field, Width, Height);
+        }
+
+        public override string ToString()
+        {
+            List<string> lines = [];
+            for (int y = 0; y < Height; ++y)
+            {
+                string str = string.Join("", _field.Skip(y * Width).Take(Width));
+                lines.Add(str);
+            }
+            return string.Join('\n', lines);
+        }
+    }
+    
+    
+    public class Field<TCustomData> : Field where TCustomData : struct
+    {
+        private readonly TCustomData?[] _data;
+
+        public Field(char[] field, int width, int height) : base(field, width, height)
+        {
+            _data = new TCustomData?[width * height];
+        }
+
         public TCustomData? GetCustomData(int x, int y)
         {
             if (x < 0 || x >= Width)
@@ -56,11 +94,11 @@ namespace AdventOfCode.Core
             _data[x + y * Width] = value;
         }
 
-        public Field<TCustomData> Clone()
+        public new Field<TCustomData> Clone()
         {
             char[] field = new char[Width * Height];
             for (int i = 0; i < Width * Height; ++i)
-                field[i] = _field[i];
+                field[i] = Get(i);
             
             return new Field<TCustomData>(field, Width, Height);
         }
