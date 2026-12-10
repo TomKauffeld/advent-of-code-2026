@@ -343,6 +343,46 @@ namespace AdventOfCode.Core.Helpers
 
             return new Field<TCustomData>(data.ToArray(), width, height);
         }
+        
+        public static async Task<List<Field<TCustomData>>> GetFields<TCustomData>(int test = -1) where TCustomData : struct
+        {
+            int width = 0;
+            int height = 0;
+            List<Field<TCustomData>> fields = [];
+            List<char> data = [];
+            await using FileStream fileStream = GetInputFile(test);
+            using StreamReader reader = new(fileStream);
+            while (await reader.ReadLineAsync() is { } line)
+            {
+                try
+                {
+                    //line = line.Trim();
+                    if (line.Length < 1)
+                    {
+                        if (height > 0 && width > 0)
+                            fields.Add(new Field<TCustomData>(data.ToArray(), width, height));
+                        data.Clear();
+                        height = 0;
+                        width = 0;
+                        continue;
+                    }
+                    if (width == 0)
+                        width = line.Length;
+                    else if (width != line.Length)
+                        throw new Exception($"Expected width of {width} but found {line.Length}");
+                    data.AddRange(line);
+                    ++height;
+                }
+                catch (Exception e)
+                {
+                    throw new Exception($"Error with line {line}", e);
+                }
+            }
+
+            if (height > 0 && width > 0)
+                fields.Add(new Field<TCustomData>(data.ToArray(), width, height));
+            return fields;
+        }
 
 
         [GeneratedRegex("^(?<a>[0-9]+) +(?<b>[0-9]+)$")]
